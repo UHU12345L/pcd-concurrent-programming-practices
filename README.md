@@ -22,6 +22,7 @@ shared object used by concurrent threads.
 | `Practica6_PCD` | Practice 6 | Semaphores: escalators with limits per section and in total |
 | `Practica7_PCD` | Practice 7 | Thread pools: sled slopes with priorities and returned values |
 | `Practica8_PCD` | Practice 8 | Locks and conditions: ski equipment rental in chained zones |
+| `Practica9_PCD` | Practice 9 | Java RMI: turnstiles with adjacent pairs and a remote client |
 
 Each folder contains the NetBeans project and the assignment statement (PDF).
 
@@ -328,6 +329,47 @@ the boots queue and the occupation of every zone.
 
 ---
 
+## 🎅 Practice 9 - Java RMI: Turnstiles to Visit the Royal Mailman
+
+### Description
+
+At Christmas, a shopping centre controls access to the royal mailman's room with **three
+turnstiles side by side**. Children walking can use any turnstile, but strollers and
+wheelchairs need **two adjacent turnstiles** (0-1 or 1-2) because the central separation
+has to be removed.
+
+20 visitors arrive every 1-2 seconds (75% walking, 25% stroller/wheelchair), spending 3-5 s
+and 4-6 s in the turnstiles. Synchronization uses `ReentrantLock` and `Condition`. The
+turnstiles object is also published with **Java RMI**, so a separate project, `ChicoRemoto`,
+can act as a walking child that uses the same turnstiles remotely.
+
+### 🎯 Learning Objectives
+
+- Invoking methods on a remote object with Java RMI
+- Defining a remote interface (`extends Remote`, methods `throws RemoteException`) shared by server and client
+- Publishing an object with `UnicastRemoteObject`, `LocateRegistry.createRegistry()` and `rebind()`
+- Finding it from another program with `Naming.lookup()`
+- Managing resources that must be taken in adjacent pairs
+
+### 🧩 Classes Implemented
+
+- **ITornos**: Remote interface with `entraSimple` and `saleSimple` (only walking children can access remotely). Same file and package in both projects
+- **Tornos**: `extends UnicastRemoteObject implements ITornos`. Keeps which turnstiles are free; strollers always take turnstile 1 plus 0 or 2; walking children take the side turnstiles first so the middle one stays free for strollers. Lock with two conditions and waiting counters
+- **Normal**: Extends `Thread`. Uses one turnstile for 3-5 s
+- **Especial**: Implements `Runnable`. Uses two adjacent turnstiles for 4-6 s
+- **Generador**: `main`. Creates the window, the canvas and `Tornos`, publishes it in an RMI registry on port 2026, launches 20 visitors, waits for them and keeps the server alive until Enter is pressed
+- **MiCanvas**: Writes both queues and the occupation of each turnstile (`S7` walking child, `C3` stroller in two turnstiles)
+- **ChicoRemoto** (separate project): looks up the turnstiles with `Naming.lookup` and goes through one as a walking child
+- **Clase_P9 / cliente**: Class example of an RMI server and client sharing a remote counter
+
+### 📊 Results
+
+- Never two visitors in the same turnstile; strollers always use two adjacent ones
+- Several `ChicoRemoto` clients can run at the same time while the server is running, competing with local visitors
+- All visitors finish
+
+---
+
 ## 💻 Technologies Used
 
 - **Language:** Java
@@ -345,4 +387,5 @@ the boots queue and the occupation of every zone.
    - Practice 6: `Practica6_PCD/P6_PCD`
    - Practice 7: `Practica7_PCD/P7_PCD`
    - Practice 8: `Practica8_PCD/P8_PCD`
-3. Run `UsaCola.java` (Practices 1-2), `ColaFrame.java` (Practices 3-4) or `Generador.java` (Practices 5-8)
+   - Practice 9: `Practica9_PCD/P9_PCD` (server) and `Practica9_PCD/ChicoRemoto` (remote client, run it while the server is running)
+3. Run `UsaCola.java` (Practices 1-2), `ColaFrame.java` (Practices 3-4) or `Generador.java` (Practices 5-9)
