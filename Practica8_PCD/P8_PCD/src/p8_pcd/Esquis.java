@@ -3,7 +3,7 @@ package p8_pcd;
 import java.util.Random;
 
 /**
- * Cliente que alquila esquis: botas -> traje -> esquis. Hereda de Thread.
+ * Cliente que alquila esquis: botas, traje, esquis. Hereda de Thread.
  *
  * @author Laura
  */

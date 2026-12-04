@@ -29,11 +29,11 @@ import java.util.Random;
 //metodo synchorized pagarEfectivo: se espera while(pVentasLibresEfectivo=0) {espera++;wait;espera--} pVentasLibresEfectivo--
 //metodo synchorized finEfectivo: pVentasLibresEfectivo++, notifyAll()
 //clase tarjeta runnable objetivo pagar (exclusion mutua sobre pagar)
-//en el run: r.pagarTarjeta(), "pagar", r.finTarjeta()
+//en el run: r.pagarTarjeta(), pagar, r.finTarjeta()
 //pagar es entrar y fin es salir
 //char sitio=r.pagaTarjeta()
 //clase efectivo thread
-//en el run: r.pagarEfectivo(), "pagar", r.finEfectivo()
+//en el run: r.pagarEfectivo(), pagar, r.finEfectivo()
 //pagar es entrar y fin es salir
 //Frame:
 //main: crea recurso: crea canvas: MiCanvas cv=new MiCanvas, puntoVenta pv=new PuntoVenta(cv)
@@ -98,9 +98,9 @@ public class Generador {
 
         System.out.println("Todos los clientes han terminado");
         try {
-            Thread.sleep(3000);   //espero 3 segundos para que se vea el estado final
+            Thread.sleep(3000);//espero 3 segundos para que se vea el estado final
         } catch (InterruptedException ex) {
         }
-        System.exit(0);           //cierro el programa
+        System.exit(0);//cierro el programa
     }
 }

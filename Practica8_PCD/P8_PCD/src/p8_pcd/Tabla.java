@@ -3,7 +3,7 @@ package p8_pcd;
 import java.util.Random;
 
 /**
- * Cliente que alquila tabla: botas -> traje -> tabla. Implementa Runnable.
+ * Cliente que alquila tabla: botas, traje, tabla. Implementa Runnable.
  *
  * @author Laura
  */

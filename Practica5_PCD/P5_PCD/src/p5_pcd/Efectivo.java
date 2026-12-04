@@ -8,7 +8,7 @@ import java.util.Random;
  */
 public class Efectivo extends Thread {
     //clase efectivo thread
-    //en el run: r.pagarEfectivo(), "pagar", r.finEfectivo()
+    //en el run: r.pagarEfectivo(), pagar, r.finEfectivo()
     //pagar es entrar y fin es salir
     private PuntosVenta pv;
     private int id;
