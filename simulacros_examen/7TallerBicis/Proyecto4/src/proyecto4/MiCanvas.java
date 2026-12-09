@@ -14,21 +14,20 @@ public class MiCanvas extends Canvas {
 
     public ArrayList<Elemento> colaNormal = new ArrayList<>();
     public ArrayList<Elemento> colaElectrica = new ArrayList<>();
-    private Elemento[] puesto = new Elemento[3];   //la bici de cada puesto; null = libre
+    private Elemento[] puesto = new Elemento[3];   
 
     public MiCanvas(int ancho, int alto) {
         setSize(ancho, alto);
         setBackground(Color.white);
     }
 
-    //colas
     public synchronized void mete(ArrayList<Elemento> lista, int id, char tipo) {
         lista.add(new Elemento(id, tipo));
         repaint();
     }
 
     public synchronized void saca(ArrayList<Elemento> lista, int id) {
-        lista.remove(new Elemento(id, ' '));    //equals compara solo el id
+        lista.remove(new Elemento(id, ' '));    
         repaint();
     }
 
@@ -50,10 +49,10 @@ public class MiCanvas extends Canvas {
 
     @Override
     public synchronized void paint(Graphics g) {
-        Image img = createImage(getWidth(), getHeight());   //imagen auxiliar (doble buffer)
+        Image img = createImage(getWidth(), getHeight());   
         Graphics og = img.getGraphics();
         og.setColor(Color.white);
-        og.fillRect(0, 0, getWidth(), getHeight());         //borro todo
+        og.fillRect(0, 0, getWidth(), getHeight());       
         og.setColor(Color.black);
         og.drawString("Cola normales: " + colaNormal, 20, 40);
         og.drawString("Cola electricas: " + colaElectrica, 20, 70);
@@ -61,10 +60,10 @@ public class MiCanvas extends Canvas {
         for (int i = 0; i < 3; i++) {
             String texto = "libre";
             if (puesto[i] != null) {
-                texto = puesto[i].toString();               //N3, E5...
+                texto = puesto[i].toString();              
             }
             og.drawString("Puesto " + i + " (" + nombre[i] + "): " + texto, 20, 110 + 30 * i);
         }
-        g.drawImage(img, 0, 0, null);                       //paso la imagen a la pantalla
+        g.drawImage(img, 0, 0, null);                    
     }
 }

@@ -17,11 +17,11 @@ public class Elemento {
     @Override
     public boolean equals(Object o) {
         Elemento otro = (Elemento) o;
-        return id == otro.id;       //dos elementos son iguales si tienen el mismo id (para el remove)
+        return id == otro.id;      
     }
 
     @Override
     public String toString() {
-        return tipo + "" + id;      //asi se ve N3, E5... al imprimir
+        return tipo + "" + id;
     }
 }
